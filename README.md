@@ -36,7 +36,7 @@ Press Ctrl+C in the terminal to stop. It only accepts connections from your own 
 
 - **Click** a spell to cast it. After a 1.5 second cast bar, the prompt is sent in a new thread. Press Esc or click again to cancel.
 - **Shift-click** to edit the prompt before sending it.
-- **Hotkeys** are Ctrl+1 to Ctrl+0 on a Mac, and Alt+1 to Alt+0 elsewhere.
+- **Hotkeys** are Ctrl plus the key shown on the spell on a Mac, and Alt plus that key elsewhere.
 - **Target** picks the project. By default it follows the open thread.
 
 ![The spellbook](./docs/spellforge/spellbook.png)
@@ -52,7 +52,8 @@ Press Ctrl+C in the terminal to stop. It only accepts connections from your own 
 | 7   | Goldsaver's Sigil | Cuts cost and waiting                       | **Merges easy wins without asking**                          |
 | 8   | Mass Banishment   | Closes stale issues and PRs                 | Asks before closing                                          |
 | 9   | Cull the Weak     | Purges weak tests                           | Runs the full suite 10 times                                 |
-| 10  | Rapid Forge       | Speeds up CI                                | Opens PRs                                                    |
+| 0   | Rapid Forge       | Speeds up CI                                | Opens PRs                                                    |
+| -   | Break the Chains  | Cuts the waiting between finished and live  | Opens PRs. Asks before merging rule changes                  |
 
 Spells run real agents with your subscriptions and your default permissions. Read a spell in the spellbook before you cast it.
 

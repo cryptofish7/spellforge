@@ -8,6 +8,7 @@ import goldsaversSigilIcon from "./icons/goldsavers-sigil.webp";
 import massBanishmentIcon from "./icons/mass-banishment.webp";
 import cullTheWeakIcon from "./icons/cull-the-weak.webp";
 import rapidForgeIcon from "./icons/rapid-forge.webp";
+import breakTheChainsIcon from "./icons/break-the-chains.webp";
 import preserveHistory from "./prompts/01-preserve-history.md?raw";
 import computeWins from "./prompts/02-compute-wins.md?raw";
 import toolCallWins from "./prompts/03-tool-call-wins.md?raw";
@@ -18,6 +19,7 @@ import costAndLatency from "./prompts/07-cost-and-latency.md?raw";
 import closeIssuesAndPrs from "./prompts/08-close-issues-and-prs.md?raw";
 import testPurge from "./prompts/09-test-purge.md?raw";
 import ciWins from "./prompts/10-ci-wins.md?raw";
+import shipFaster from "./prompts/11-ship-faster.md?raw";
 
 export interface Spell {
   readonly id: string;
@@ -112,5 +114,13 @@ export const SPELLS: ReadonlyArray<Spell> = [
     effect: "Opens PRs, asks before merging",
     icon: rapidForgeIcon,
     prompt: ciWins.trim(),
+  },
+  {
+    id: "ship-faster",
+    name: "Break the Chains",
+    summary: "Get finished work live 3x faster by cutting the waiting.",
+    effect: "Opens PRs, asks before merging rule changes",
+    icon: breakTheChainsIcon,
+    prompt: shipFaster.trim(),
   },
 ];

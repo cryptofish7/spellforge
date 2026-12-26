@@ -31,7 +31,14 @@ const FOLLOW_THREAD = "follow";
 const isMac = isMacPlatform(navigator.platform);
 // Cmd+digit and Ctrl+digit already jump between threads on Mac and on other platforms.
 const hotkeyPrefix = isMac ? "⌃" : "Alt+";
-const slotKey = (index: number) => String((index + 1) % 10);
+const SLOT_KEYS = [
+  ...["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"].map((label) => ({
+    label,
+    code: `Digit${label}`,
+  })),
+  { label: "-", code: "Minus" },
+  { label: "=", code: "Equal" },
+];
 
 type Cast = {
   readonly spell: Spell;
@@ -226,8 +233,7 @@ export function SpellBar() {
     const wanted = isMac ? event.ctrlKey && !event.altKey : event.altKey && !event.ctrlKey;
     if (!wanted || event.metaKey || event.shiftKey || event.repeat || event.isComposing) return;
     if (isTerminalFocused() || document.querySelector('[role="dialog"]')) return;
-    const digit = /^Digit(\d)$/.exec(event.code)?.[1];
-    const spell = SPELLS.slice(0, 10).find((_, index) => slotKey(index) === digit);
+    const spell = SPELLS[SLOT_KEYS.findIndex((key) => key.code === event.code)];
     if (!spell) return;
     event.preventDefault();
     event.stopPropagation();
@@ -303,13 +309,15 @@ export function SpellBar() {
                 }
               >
                 <SpellIcon spell={spell} />
-                {index < 10 ? <kbd>{slotKey(index)}</kbd> : null}
+                {SLOT_KEYS[index] ? <kbd>{SLOT_KEYS[index].label}</kbd> : null}
               </TooltipTrigger>
               <TooltipPopup side="top" className="sf-tooltip">
                 <strong>{spell.name}</strong>
                 <span className="sf-tooltip-meta">
                   <span>{CAST_TIME_MS / 1000} sec cast</span>
-                  {index < 10 ? <span>{`${hotkeyPrefix}${slotKey(index)}`}</span> : null}
+                  {SLOT_KEYS[index] ? (
+                    <span>{`${hotkeyPrefix}${SLOT_KEYS[index].label}`}</span>
+                  ) : null}
                 </span>
                 <span className="sf-tooltip-body">{spell.summary}</span>
                 <span className="sf-tooltip-effect">{spell.effect}</span>
