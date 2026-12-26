@@ -35,6 +35,7 @@ import { appAtomRegistry, subscribeAtomChanges } from "./rpc/atomRegistry";
 import { applyThemeBackground } from "./themeBackground";
 import { applyThemeCss } from "./themeCss";
 import { themeServerEnvironmentThemesAtom } from "./state/server";
+import { SPELLFORGE_THEME } from "./spellforge/spellforgeTheme";
 
 export { EMBER_THEME, GROVE_THEME, IRIS_THEME, OCEAN_THEME, T3_CHAT_THEME, THEME_COLOR_ROLES };
 export type { ThemeAppearance, ThemeColorRole, ThemeColors, ThemeDefinition, ThemeVariants };
@@ -1747,7 +1748,8 @@ export function applyThemePalette(theme: ThemePreference, appearance?: ThemeAppe
   if (!root?.style) return;
 
   setThemePreviewAppearance(null);
-  const palette = getThemeDefinition(theme);
+  // This frontend always wears its own theme. The saved choice stays put for the bundled frontend.
+  const palette: ThemeDefinition | null = SPELLFORGE_THEME;
   applyThemeCss(palette?.css);
   applyThemeBackground(palette?.id);
 

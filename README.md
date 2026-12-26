@@ -1,108 +1,69 @@
-<p align="center">
-  <a href="https://t3.codes">
-    <img src="./assets/prod/t3-black-web-icon-192x192.png" width="80" height="80" alt="T3 Code logo" />
-  </a>
-</p>
+# Spellforge
 
-<h1 align="center">T3 Code</h1>
+A fantasy action bar for your coding agents. Click a spell and it opens a new thread and sends the prompt.
 
-<p align="center">The open-source control plane for coding agents.</p>
+![The spell bar mid-cast](./docs/spellforge/casting.png)
 
-<p align="center">
-  <a href="https://t3.codes/download"><strong>Download</strong></a> ·
-  <a href="https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824">iOS</a> ·
-  <a href="https://play.google.com/store/apps/details?id=com.t3tools.t3code">Android</a> ·
-  <a href="https://app.t3.codes">Web</a> ·
-  <a href="./docs/README.md">Docs</a> ·
-  <a href="https://discord.gg/jn4EGJjrvv">Discord</a>
-</p>
+> **Unofficial.** Spellforge is an unofficial fork based on the T3 Code source code. It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc.
 
-<p align="center">
-  <a href="https://t3.codes">
-    <img src="./.github/readme/hero.webp" width="100%" alt="T3 Code on desktop with a finished Claude thread, next to the phone app asking to approve a command from Codex" />
-  </a>
-</p>
+Spellforge is a web frontend. It connects to the [T3 Code](https://github.com/pingdotgg/t3code) app already running on your computer and opens in its own browser window, so your normal app stays as it is. Both show the same projects and threads.
 
-T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone.
+## Run it
 
-It works with Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent. If an agent is set up on your computer, T3 Code can control it.
+You need the T3 Code desktop app, version **0.1.11**, installed and open. Other versions may not match this frontend.
 
-## What you get
+1. Install [Vite+](https://viteplus.dev/guide/), which also provides the right Node version.
+2. Get the code and build it:
 
-- **Your subscriptions.** T3 Code does not resell tokens. It drives the agents you are already signed in to.
-- **Every agent in one place.** Change models in the middle of a thread. Let Claude hand a task to Codex.
-- **Desktop, web, and phone.** One server, and every client shows the same threads. There are apps for iOS and Android.
-- **Remote ready.** Run agents on any machine. Connect over your local network, Tailscale, or [T3 Connect](./docs/user/remote-access.md).
-- **Git built in.** Each thread can work in its own worktree. Review the diff, then commit, push, and open a pull request with one button.
-- **Fast.** Performance is a feature here. We measure it, and we treat a dropped frame as a bug.
-- **Open.** MIT licensed. If you don't like something, fork it.
+   ```sh
+   git clone --depth 1 https://github.com/cryptofish7/spellforge.git
+   cd spellforge
+   vp i
+   cd apps/web && vp build && cd ../..
+   ```
 
-## Install
+3. Start it:
 
-### Desktop app
+   ```sh
+   vp exec node scripts/spellforge.mjs
+   ```
 
-[Download T3 Code](https://t3.codes/download) for macOS, Windows, or Linux. You can also use a package manager:
+4. The first time, it asks you to pair. In T3 Code, open **Settings → Sharing & access**, create a pairing link and paste it in.
 
-| Platform       | Command                                                              |
-| -------------- | -------------------------------------------------------------------- |
-| macOS          | `brew install --cask t3-code`                                        |
-| Windows        | `winget install T3Tools.T3Code` or `scoop install extras/t3code`     |
-| Arch Linux     | `yay -S t3code-bin`                                                  |
-| Nix            | `nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code`         |
-| Debian, Ubuntu | `.deb` from [Releases](https://github.com/pingdotgg/t3code/releases) |
+Press Ctrl+C in the terminal to stop. It only accepts connections from your own computer.
 
-### Command line
+## Cast spells
 
-This installs the `t3` command. Run `t3` to start the server and open the web app.
+- **Click** a spell to cast it. After a 1.5 second cast bar, the prompt is sent in a new thread. Press Esc or click again to cancel.
+- **Shift-click** to edit the prompt before sending it.
+- **Hotkeys** are Ctrl+1 to Ctrl+0 on a Mac, and Alt+1 to Alt+0 elsewhere.
+- **Target** picks the project. By default it follows the open thread.
 
-```bash
-curl -fsSL https://t3.codes/install.sh | sh
-```
+![The spellbook](./docs/spellforge/spellbook.png)
 
-On Windows, in PowerShell:
+| Key | Spell             | What it does                                | Watch out for                                                |
+| --- | ----------------- | ------------------------------------------- | ------------------------------------------------------------ |
+| 1   | Ancestral Archive | Keeps at least 6 months of agent history    | Edits agent configs on your machines                         |
+| 2   | Mana Conservation | Finds CPU, RAM and compute savings          | Opens PRs                                                    |
+| 3   | Tenfold Haste     | Speeds up slow tool calls                   | Opens PRs                                                    |
+| 4   | Phantom Treasure  | Sends another thread after a hidden 10x win | Keeps running and opens PRs                                  |
+| 5   | Trial of Failures | Turns recurring agent failures into an eval | Heavy usage. It says "resets in 4 hours", so edit that first |
+| 6   | Detect Slop       | Reports junk code                           | Many subagents                                               |
+| 7   | Goldsaver's Sigil | Cuts cost and waiting                       | **Merges easy wins without asking**                          |
+| 8   | Mass Banishment   | Closes stale issues and PRs                 | Asks before closing                                          |
+| 9   | Cull the Weak     | Purges weak tests                           | Runs the full suite 10 times                                 |
+| 10  | Rapid Forge       | Speeds up CI                                | Opens PRs                                                    |
 
-```powershell
-irm https://t3.codes/install.ps1 | iex
-```
+Spells run real agents with your subscriptions and your default permissions. Read a spell in the spellbook before you cast it.
 
-To try it once without an install, run `npx t3@latest`.
+## Make your own
 
-### Phone
+Prompts are Markdown files in [`apps/web/src/spellforge/prompts`](./apps/web/src/spellforge/prompts). Names, icons and order are in [`spells.ts`](./apps/web/src/spellforge/spells.ts). Rebuild after a change.
 
-Get the app from the [App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code). Then follow [remote access](./docs/user/remote-access.md) to connect it to your computer.
+## What differs from upstream
 
-### Sign in to an agent
-
-T3 Code needs one agent that is installed and signed in. For example, install [Claude Code](https://claude.com/product/claude-code) and run `claude auth login`, or install [Codex CLI](https://developers.openai.com/codex/cli) and run `codex login`.
-
-[Provider setup](./docs/user/install.md#providers) has the steps for each agent. [Install T3 Code](./docs/user/install.md) covers nightly builds, AppImage, WSL, and NixOS.
-
-## "Wait, what are you selling me?"
-
-Nothing. We built T3 Code because we wanted the best possible development experience with agents. We were inspired by existing solutions like the Codex desktop app, Conductor, Claude Desktop and Cursor Glass, but none met our bar.
-
-We wanted something performant, remote-ready, and truly open. If we ever go the wrong direction, we want you to have everything you need to fork and build the tool that you want.
-
-## Documentation
-
-- [Install and first run](./docs/user/install.md)
-- [Remote access from a phone or another machine](./docs/user/remote-access.md)
-- [Permission modes](./docs/user/permission-modes.md)
-- [Source control](./docs/user/source-control.md)
-- [Connect outside agents over MCP](./docs/user/outside-agents.md)
-- [FAQ](./docs/user/faq.md)
-
-[All docs](./docs/README.md) has the full list.
-
-## Contributing
-
-We have limited review capacity. Small, focused fixes are the most likely to be merged. Features need an approved discussion first.
-
-- Read [CONTRIBUTING.md](./CONTRIBUTING.md) before you report a bug or open a pull request.
-- Put feature requests in [Ideas](https://github.com/pingdotgg/t3code/discussions/categories/ideas).
-- Build from source with the [development runbook](./docs/operations/development.md#first-checkout). The [architecture overview](./docs/internals/overview.md) explains how it works.
-- Get help in [Discord](https://discord.gg/jn4EGJjrvv).
+The spell bar, theme and artwork are in `apps/web/src/spellforge`. The icons and frames are original pieces made for this project with AI image generation. The name, logo and icons are replaced. The mobile and marketing apps, the release workflows and the upstream logo files are removed, so the desktop app does not package from this repo. Some settings text still says "T3 Code" where it describes the app Spellforge connects to. Files under `docs/` other than `docs/spellforge` are upstream's.
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE), copyright T3 Tools Inc. for the original source. The license does not cover T3 Tools' trademarks: see [TRADEMARK.md](./TRADEMARK.md). The Cinzel font is under the [SIL Open Font License](./apps/web/src/spellforge/font/LICENSE).

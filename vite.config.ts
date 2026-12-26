@@ -173,9 +173,7 @@ export default defineConfig({
   staged: {
     // In order, so lint reads the formatted file. CI lint failures cost a full round trip.
     "*": ["vp fmt --no-error-on-unmatched-pattern", "vp lint --no-error-on-unmatched-pattern"],
-    // knip checks the whole repo, so it takes no file list. Any code or manifest change can leave
-    // a file, export, or dependency unused.
-    "{*.{js,jsx,ts,tsx,mjs,cjs,mts,cts},package.json,knip.jsonc}": () => "vp run knip:check",
+    // No knip here: this fork removed the apps that used many of the shared exports.
   },
   fmt: {
     ignorePatterns: [
@@ -677,6 +675,21 @@ export default defineConfig({
         rules: {
           "t3code/no-mobile-uniwind-theme-escape-hatches": ["error", { allowUniwindTheme: true }],
         },
+      },
+      {
+        // Spellforge ships in English and styles its own art with plain CSS classes and colors.
+        files: ["apps/web/src/spellforge/**"],
+        rules: {
+          "t3code/no-untranslated-copy": "off",
+          "shadcn/no-unknown-classes": "off",
+          "shadcn/no-raw-colors": "off",
+          "shadcn/no-restyle": "off",
+        },
+      },
+      {
+        // A standalone script with no Effect runtime to inject the platform from.
+        files: ["scripts/spellforge.mjs"],
+        rules: { "t3code/no-global-process-runtime": "off" },
       },
     ],
     options: {

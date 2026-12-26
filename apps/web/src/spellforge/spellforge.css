@@ -1,0 +1,557 @@
+/* Cinzel, SIL Open Font License. See font/LICENSE. */
+@font-face {
+  font-family: "Cinzel Variable";
+  src: url("./font/cinzel-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --sf-bar-height: 88px;
+  --sf-display: "Cinzel Variable", Georgia, serif;
+  --sf-gold: oklch(0.82 0.15 85);
+  --sf-bronze: oklch(0.55 0.085 74);
+  --sf-iron: oklch(0.12 0.01 60);
+  --sf-ink: oklch(0.24 0.04 55);
+  --sf-frame: url("./art/frame.webp");
+  --sf-bevel:
+    inset 0 1px 0 oklch(0.8 0.1 82 / 55%), inset 0 -1px 0 oklch(0.1 0.01 60 / 80%),
+    0 0 0 1px var(--sf-iron);
+}
+
+/* Dev and nightly builds paint their header and send button from these. */
+html[data-theme-id="spellforge"] {
+  --stage-art-top: oklch(0.5 0.13 45);
+  --stage-art-mid: oklch(0.38 0.12 32);
+  --stage-art-bottom: oklch(0.25 0.07 28);
+  --stage-art-highlight: oklch(0.86 0.13 85);
+  --stage-art-secondary: oklch(0.66 0.14 65);
+  --stage-art-tertiary: oklch(0.5 0.15 30);
+  --stage-art-line: oklch(0.86 0.1 85);
+  --stage-art-grid-line: var(--stage-art-line);
+  --stage-art-celeste-highlight: var(--stage-art-highlight);
+  --stage-art-celeste-secondary: var(--stage-art-secondary);
+  --stage-art-violet-highlight: var(--stage-art-highlight);
+  --stage-night-top: oklch(0.36 0.08 40);
+  --stage-night-mid: oklch(0.27 0.06 34);
+  --stage-night-bottom: oklch(0.18 0.03 40);
+}
+
+/* The app shell gives up a strip at the bottom, so the bar never covers the composer. */
+[data-slot="sidebar-wrapper"]:has(> .sf-bar) {
+  [data-slot="sidebar-container"] {
+    height: calc(100dvh - var(--sf-bar-height));
+    bottom: var(--sf-bar-height);
+  }
+
+  > [data-slot="sidebar-inset"] {
+    height: calc(100dvh - var(--sf-bar-height));
+  }
+}
+
+/* Weathered stone behind the thread list and the conversation. */
+[data-app-sidebar] [data-slot="sidebar-inner"],
+[data-workspace-area="conversation"] {
+  background: url("./art/stone.webp") oklch(0.15 0.012 60);
+}
+
+[data-timeline-loading] {
+  background: transparent;
+}
+
+/* The transcript scrolls under the docked composer, so cover it there. */
+[data-chat-composer-overlay="true"].absolute.bottom-0 {
+  background-image: linear-gradient(transparent, oklch(0.13 0.012 60) 2.5rem);
+}
+
+[data-slot="dialog-title"],
+[data-slot="empty-title"] {
+  font-family: var(--sf-display);
+  color: var(--sf-gold);
+}
+
+/* Thread titles are often whole sentences, which Cinzel's capitals make hard to read. */
+[data-chat-header] :is(h1, h2) {
+  color: var(--sf-gold);
+}
+
+[data-chat-composer-main-surface="true"] {
+  border-radius: 2px !important;
+  border-image: var(--sf-frame) 72 / 24px / 11px;
+  box-shadow: 0 10px 28px -10px black;
+}
+
+[data-slot="dialog-popup"],
+[data-thread-details-card] {
+  border-radius: 2px;
+  border-image: var(--sf-frame) 72 / 24px / 10px;
+  box-shadow: 0 12px 34px -6px black;
+}
+
+[data-slot="menu-popup"],
+[data-slot="popover-popup"] {
+  border-color: var(--sf-bronze);
+  border-radius: 3px;
+  box-shadow:
+    var(--sf-bevel),
+    0 12px 30px -8px black;
+}
+
+[data-app-sidebar] [data-sidebar-row] {
+  border-radius: 3px;
+}
+
+.bg-message {
+  border-radius: 4px;
+  box-shadow: var(--sf-bevel);
+}
+
+.sf-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  height: var(--sf-bar-height);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  color: var(--color-foreground);
+  background: url("./art/bar.webp") center / 100% 100% oklch(0.2 0.015 60);
+  box-shadow:
+    0 -1px 0 black,
+    0 -6px 14px oklch(0 0 0 / 55%);
+}
+
+.sf-target {
+  justify-self: start;
+  max-width: 220px;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+
+  span {
+    font: 600 12px var(--sf-display);
+    color: var(--sf-gold);
+  }
+
+  select {
+    width: 100%;
+    height: 30px;
+    padding: 0 8px;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    color: var(--color-foreground);
+    background: linear-gradient(oklch(0.1 0.008 60), oklch(0.2 0.02 60));
+    border: 2px solid;
+    border-color: oklch(0.38 0.05 70) oklch(0.5 0.07 74) oklch(0.62 0.09 78);
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px black;
+  }
+}
+
+.sf-slots-frame {
+  position: relative;
+  min-width: 0;
+}
+
+.sf-slots {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  background: oklch(0.1 0.008 60);
+  border: 1px solid black;
+  border-image: var(--sf-frame) 72 / 20px / 8px;
+  box-shadow: inset 0 0 8px black;
+}
+
+.sf-endcap {
+  position: absolute;
+  bottom: -14px;
+  width: 124px;
+  height: 103px;
+  max-width: none;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px black);
+
+  &[data-side="left"] {
+    right: calc(100% - 4px);
+  }
+
+  &[data-side="right"] {
+    left: calc(100% - 4px);
+    transform: scaleX(-1);
+  }
+}
+
+.sf-icon {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 3px;
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* The lit rim and dark inner line around every ability icon. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow:
+      inset 0 0 0 1px black,
+      inset 1px 2px 0 oklch(1 0 0 / 38%),
+      inset -1px -2px 0 oklch(0 0 0 / 55%);
+  }
+}
+
+.sf-slot {
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  padding: 2px;
+  border-radius: 4px;
+  background: linear-gradient(
+    135deg,
+    oklch(0.72 0.02 80),
+    oklch(0.36 0.015 70) 45%,
+    oklch(0.2 0.01 60)
+  );
+  box-shadow:
+    0 0 0 1px black,
+    0 2px 3px black;
+  cursor: pointer;
+
+  kbd {
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    font: 700 13px/1.1 var(--font-sans);
+    color: oklch(0.95 0 0);
+    text-shadow:
+      1px 0 black,
+      -1px 0 black,
+      0 1px black,
+      0 -1px black,
+      0 0 3px black;
+  }
+
+  &:hover .sf-icon::after {
+    background: radial-gradient(oklch(0.85 0.1 235 / 12%), oklch(0.75 0.14 240 / 50%));
+    box-shadow: inset 0 0 0 2px oklch(0.86 0.09 230);
+  }
+
+  &:active .sf-icon {
+    transform: scale(0.94);
+    filter: brightness(0.8);
+  }
+
+  &[aria-disabled="true"] .sf-icon {
+    filter: brightness(0.7);
+  }
+
+  &[data-casting] {
+    background: oklch(0.92 0.14 95);
+    box-shadow:
+      0 0 0 1px black,
+      0 0 14px 3px oklch(0.85 0.16 88 / 80%);
+  }
+}
+
+.sf-slot:focus-visible,
+.sf-button:focus-visible,
+.sf-target select:focus-visible,
+.sf-book-list button:focus-visible {
+  outline: 2px solid var(--sf-gold);
+  outline-offset: 2px;
+}
+
+.sf-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  font: 600 14px var(--sf-display);
+  white-space: nowrap;
+  color: var(--sf-gold);
+  text-shadow: 0 1px 2px black;
+  background: none;
+  border: 2px solid transparent;
+  border-image: url("./art/button.webp") 24 fill / 8px;
+  box-shadow:
+    0 0 0 1px black,
+    0 2px 4px oklch(0 0 0 / 70%);
+  cursor: pointer;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.2);
+  }
+
+  &:disabled {
+    filter: grayscale(0.8);
+    cursor: default;
+  }
+}
+
+.sf-open-book {
+  justify-self: end;
+}
+
+.sf-cast {
+  position: absolute;
+  bottom: calc(100% + 22px);
+  left: 50%;
+  width: min(420px, calc(100vw - 32px));
+  height: 42px;
+  transform: translateX(-50%);
+  overflow: hidden;
+  background: linear-gradient(oklch(0.08 0 0), oklch(0.2 0.01 60));
+  border: 1px solid black;
+  border-image: var(--sf-frame) 72 / 20px / 9px;
+  box-shadow: 0 6px 20px oklch(0 0 0 / 60%);
+}
+
+.sf-cast-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    oklch(0.9 0.13 92),
+    oklch(0.76 0.17 78) 35%,
+    oklch(0.55 0.15 62) 60%,
+    oklch(0.68 0.16 72)
+  );
+  animation: sf-cast linear both;
+
+  /* The spark on the leading edge. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 22px;
+    background: linear-gradient(90deg, transparent, oklch(1 0.05 95));
+  }
+
+  [data-phase="sending"] & {
+    animation: none;
+    background: linear-gradient(oklch(0.72 0.18 145), oklch(0.42 0.14 145));
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+.sf-cast-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  font: 700 14px/1.2 var(--sf-display);
+  color: white;
+  text-shadow:
+    0 1px 2px black,
+    0 0 3px black;
+
+  small {
+    max-width: 390px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 500 11px/1.3 var(--font-sans);
+  }
+}
+
+@keyframes sf-cast {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+.sf-tooltip {
+  width: 270px;
+  max-width: 270px;
+  text-align: left;
+  background: oklch(0.17 0.035 265 / 97%);
+  border: 1px solid oklch(0.68 0.03 260);
+  border-radius: 5px;
+
+  strong,
+  .sf-tooltip-body,
+  .sf-tooltip-effect,
+  .sf-tooltip-hint {
+    display: block;
+  }
+
+  strong {
+    font: 700 15px/1.4 var(--sf-display);
+    color: white;
+  }
+
+  .sf-tooltip-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: white;
+  }
+
+  .sf-tooltip-body {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--sf-gold);
+  }
+
+  .sf-tooltip-effect {
+    margin-top: 6px;
+    font-size: 12px;
+    color: oklch(0.82 0.17 145);
+  }
+
+  .sf-tooltip-hint {
+    margin-top: 6px;
+    font-size: 12px;
+    color: oklch(0.74 0.02 260);
+  }
+}
+
+.sf-book-pages {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.sf-book-list {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 4px;
+    font: 600 14px var(--sf-display);
+    text-align: left;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .sf-icon {
+    flex: none;
+    width: 34px;
+  }
+
+  button:hover {
+    background: var(--color-accent);
+  }
+
+  button[aria-pressed="true"] {
+    color: var(--sf-gold);
+    background: var(--color-accent);
+  }
+}
+
+.sf-page {
+  display: flex;
+  flex-direction: column;
+  height: 460px;
+  padding: 20px;
+  color: var(--sf-ink);
+  background: url("./art/parchment.webp") center / 100% 100%;
+  border: 2px solid var(--sf-bronze);
+  border-radius: 4px;
+  box-shadow: inset 0 0 28px oklch(0.45 0.08 60 / 45%);
+
+  h3 {
+    font: 700 22px/1.3 var(--sf-display);
+  }
+
+  p {
+    font-size: 14px;
+  }
+
+  .sf-page-effect {
+    font-weight: 600;
+    color: oklch(0.4 0.14 28);
+  }
+
+  pre {
+    flex: 1;
+    min-height: 0;
+    margin: 12px 0;
+    padding-top: 12px;
+    overflow: auto;
+    font: 13px/1.5 var(--font-sans);
+    white-space: pre-wrap;
+    border-top: 1px solid oklch(0.45 0.08 60 / 50%);
+  }
+}
+
+.sf-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 1200px) {
+  .sf-endcap {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .sf-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 6px 10px;
+    padding: 0 10px;
+  }
+
+  :root {
+    --sf-bar-height: 124px;
+  }
+
+  .sf-slots-frame {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: 100%;
+  }
+
+  .sf-slots {
+    overflow-x: auto;
+  }
+
+  .sf-target {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .sf-book-pages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-cast-fill {
+    animation-timing-function: steps(3);
+  }
+}
